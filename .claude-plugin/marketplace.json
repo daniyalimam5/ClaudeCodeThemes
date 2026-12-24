@@ -1,0 +1,15 @@
+{
+  "name": "claudecodethemes",
+  "owner": { "name": "Daniyal Imam" },
+  "metadata": {
+    "description": "Unofficial themes for the Code tab of the Claude desktop app."
+  },
+  "plugins": [
+    {
+      "name": "claudecodethemes",
+      "source": "./plugin",
+      "description": "Animated scenes with matching colors, an in-app theme picker, and themes made in the Studio.",
+      "version": "1.0.0"
+    }
+  ]
+}

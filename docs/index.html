@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>ClaudeCodeThemes Studio</title>
+<meta name="description" content="Animated wallpapers and matching colors for the Code tab of the Claude desktop app. Browse the gallery or make your own theme, from your colors or your own image. Unofficial.">
+<meta property="og:title" content="ClaudeCodeThemes: turn your photo into a Claude theme">
+<meta property="og:description" content="Animated wallpapers and matching colors for the Code tab of the Claude desktop app. Free, open source, unofficial.">
+<meta property="og:image" content="https://daniyalimam5.github.io/ClaudeCodeThemes/docs/images/studio.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/studio.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#gallery" aria-label="ClaudeCodeThemes, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="5" class="bm-frame"/><path d="M2 20C9 13 14 23 21 16C25 12 28 14 30 15V22C30 25 28 27 25 27H7C4 27 2 25 2 22Z" class="bm-hill"/><circle cx="23" cy="11" r="3" class="bm-sun"/></svg>
+      <span class="brand-name">ClaudeCode<span>Themes</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#gallery">Gallery</a>
+      <a href="#maker">Make a theme</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="eyebrow">Unofficial · free · by <a href="https://www.linkedin.com/in/daniyalimam" target="_blank" rel="noopener">Daniyal Imam</a></p>
+      <h1 id="hero-title">Turn your photo into a Claude theme.</h1>
+      <p class="lede">Drop in a picture and get wallpaper with matching colors for the Code tab of the Claude desktop app. Or start from one of twelve original animated scenes.</p>
+      <p class="hero-actions">
+        <button type="button" class="btn primary" id="hero-photo">Use my photo</button>
+        <a class="btn" href="#gallery">Browse themes</a>
+        <a class="btn" href="#install">Install the plugin</a>
+      </p>
+    </div>
+    <div class="hero-preview" id="hero-preview" aria-hidden="true"></div>
+  </section>
+
+  <section id="gallery" class="band" aria-labelledby="gallery-title">
+    <div class="band-head">
+      <h2 id="gallery-title">Gallery</h2>
+      <p class="band-sub">Every theme comes in light and dark. Previews are drawn live by your browser.</p>
+    </div>
+    <div class="toolbar" role="group" aria-label="Gallery controls">
+      <label class="search">
+        <span class="sr-only">Search themes</span>
+        <input id="gallery-search" type="search" placeholder="Search themes" autocomplete="off">
+      </label>
+      <div class="chips" id="gallery-tags" role="group" aria-label="Filter by tag"></div>
+      <div class="seg" role="radiogroup" aria-label="Preview mode" id="gallery-mode">
+        <button type="button" role="radio" aria-checked="true" data-mode="dark">Dark</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="light">Light</button>
+      </div>
+    </div>
+    <p class="count" id="gallery-count" aria-live="polite"></p>
+    <ul class="grid" id="gallery-grid"></ul>
+  </section>
+
+  <section id="maker" class="band maker" aria-labelledby="maker-title">
+    <div class="band-head">
+      <h2 id="maker-title">Make a theme</h2>
+      <p class="band-sub">Start from any theme, change what you like, and take it to the app. Your draft saves itself in this browser.</p>
+    </div>
+
+    <div class="maker-grid">
+      <div class="controls" id="controls">
+        <div class="history" role="group" aria-label="History">
+          <button type="button" class="btn small" id="undo" title="Undo (Ctrl or Cmd + Z)">Undo</button>
+          <button type="button" class="btn small" id="redo" title="Redo (Shift + Ctrl or Cmd + Z)">Redo</button>
+          <button type="button" class="btn small" id="reset" title="Back to where this draft started">Reset</button>
+          <span class="saved" id="saved-state" aria-live="polite"></span>
+        </div>
+
+        <details class="panel" open>
+          <summary><span class="step">1</span> Start</summary>
+          <div class="panel-body">
+            <div class="row">
+              <label class="field grow">
+                <span>Start from</span>
+                <select id="start-from"></select>
+              </label>
+              <button type="button" class="btn" id="start-apply">Start</button>
+            </div>
+            <label class="field">
+              <span>Name</span>
+              <input id="f-name" type="text" maxlength="40" autocomplete="off" required>
+            </label>
+            <label class="field">
+              <span>Short description</span>
+              <input id="f-description" type="text" maxlength="200" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Made by <small>(optional, shown with the theme)</small></span>
+              <input id="f-author" type="text" maxlength="60" autocomplete="off">
+            </label>
+            <div class="drafts">
+              <div class="row">
+                <button type="button" class="btn small" id="draft-save">Save a copy of this draft</button>
+              </div>
+              <ul class="draft-list" id="draft-list" aria-label="Saved drafts"></ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="panel" open id="image-panel">
+          <summary><span class="step">2</span> Use my own image</summary>
+          <div class="panel-body">
+            <p class="note"><strong>Your picture never leaves this device.</strong> Everything happens here in your browser: nothing is uploaded.</p>
+            <p class="hint">Claude's app draws only vector art behind the chat, not photos. So the Studio redraws your picture as an illustration: flat color shapes, dots or triangles. Simple pictures with clear shapes work best.</p>
+            <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-help">
+              <svg viewBox="0 0 48 48" aria-hidden="true" class="drop-icon"><rect x="6" y="10" width="36" height="28" rx="5"/><path d="M6 32L17 22L26 30L32 25L42 33"/><circle cx="32" cy="18" r="3"/></svg>
+              <span class="drop-title">Drop a picture here</span>
+              <span id="drop-help" class="drop-help">or paste one, or press to choose a file. PNG, JPEG, WebP or GIF.</span>
+              <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" tabindex="-1">
+            </div>
+            <div id="image-tools" hidden>
+              <div class="thumb-row">
+                <img id="thumb" alt="Your picture" width="96" height="60">
+                <div>
+                  <p class="hint" id="image-meta"></p>
+                  <div class="palette" id="image-palette" aria-label="Main colors of your picture"></div>
+                </div>
+              </div>
+              <fieldset class="styles">
+                <legend>Style</legend>
+                <label><input type="radio" name="trace-style" value="poster" checked> <span><strong>Poster</strong> flat color layers, smooth shapes</span></label>
+                <label><input type="radio" name="trace-style" value="halftone"> <span><strong>Halftone</strong> dots that grow with the light</span></label>
+                <label><input type="radio" name="trace-style" value="mosaic"> <span><strong>Low-poly</strong> a mosaic of triangles</span></label>
+              </fieldset>
+              <div class="sliders">
+                <label class="field"><span>Detail <output id="t-detail-out"></output></span><input id="t-detail" type="range" min="1" max="10" step="1" value="8"></label>
+                <label class="field"><span>Colors <output id="t-colors-out"></output></span><input id="t-colors" type="range" min="2" max="24" step="1" value="14"></label>
+                <label class="field"><span>Dim <output id="t-dim-out"></output></span><input id="t-dim" type="range" min="0" max="0.8" step="0.05" value="0"></label>
+                <label class="field"><span>Softness <output id="t-soft-out"></output></span><input id="t-soft" type="range" min="0" max="1" step="0.25" value="0.25"></label>
+                <label class="field"><span>Crop, left to right <output id="t-cx-out"></output></span><input id="t-cx" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+                <label class="field"><span>Crop, top to bottom <output id="t-cy-out"></output></span><input id="t-cy" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+              </div>
+              <div class="budget">
+                <div class="meter" role="meter" id="budget-meter" aria-label="Size of the drawing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="budget-fill"></span></div>
+                <p class="hint" id="budget-text" aria-live="polite">Waiting for a picture.</p>
+              </div>
+              <div class="row">
+                <button type="button" class="btn primary small" id="use-image">Use as wallpaper</button>
+                <button type="button" class="btn small" id="use-image-colors">Use its colors</button>
+                <button type="button" class="btn small" id="clear-image">Remove picture</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="panel" open>
+          <summary><span class="step">3</span> Colors</summary>
+          <div class="panel-body">
+            <div class="quick">
+              <label class="field inline">
+                <span>One color</span>
+                <input id="seed-color" type="color" value="#7b68e0">
+              </label>
+              <button type="button" class="btn small" id="seed-apply">Generate from one color</button>
+              <button type="button" class="btn small" id="image-colors">Pull colors from my image</button>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Which mode to edit" id="edit-mode">
+              <button type="button" role="radio" aria-checked="true" data-mode="dark">Dark mode</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="light">Light mode</button>
+            </div>
+            <fieldset class="swatches" id="mode-colors">
+              <legend class="sr-only">Colors for the chosen mode</legend>
+            </fieldset>
+            <fieldset class="swatches" id="role-colors">
+              <legend>Meaning colors, both modes</legend>
+            </fieldset>
+            <div class="contrast" id="contrast">
+              <div class="contrast-head">
+                <h3>Readability</h3>
+                <button type="button" class="btn small" id="fix-contrast">Fix contrast</button>
+              </div>
+              <p class="paint-state" id="paint-state" aria-live="polite"></p>
+              <ul class="ratios" id="ratios"></ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="panel" open>
+          <summary><span class="step">4</span> Wallpaper</summary>
+          <div class="panel-body">
+            <fieldset class="scene-kind" id="scene-kind">
+              <legend>What sits behind the chat</legend>
+              <label><input type="radio" name="scene-kind" value="builtin"> A built-in scene</label>
+              <label><input type="radio" name="scene-kind" value="svg"> My image</label>
+              <label><input type="radio" name="scene-kind" value="gradient"> A gradient</label>
+              <label><input type="radio" name="scene-kind" value="none"> Colors only</label>
+            </fieldset>
+            <div id="scene-builtin" class="sub">
+              <label class="field">
+                <span>Scene</span>
+                <select id="scene-id"></select>
+              </label>
+              <label class="field">
+                <span>Speed <output id="speed-out" for="scene-speed"></output></span>
+                <input id="scene-speed" type="range" min="0.25" max="3" step="0.25">
+              </label>
+            </div>
+            <div id="scene-svg" class="sub">
+              <p class="hint" id="svg-hint">Load a picture in step 2 to use it here.</p>
+            </div>
+            <div id="scene-gradient" class="sub">
+              <div class="stops" id="gradient-stops"></div>
+              <div class="row">
+                <button type="button" class="btn small" id="stop-add">Add a color</button>
+                <button type="button" class="btn small" id="stop-remove">Remove a color</button>
+              </div>
+              <label class="field">
+                <span>Angle <output id="angle-out" for="gradient-angle"></output></span>
+                <input id="gradient-angle" type="range" min="0" max="360" step="5">
+              </label>
+            </div>
+            <div class="sub" id="strength-wrap">
+              <span class="label" id="strength-label">Wallpaper strength</span>
+              <div class="seg" role="radiogroup" aria-labelledby="strength-label" id="strength">
+                <button type="button" role="radio" aria-checked="false" data-value="low">Low</button>
+                <button type="button" role="radio" aria-checked="true" data-value="medium">Medium</button>
+                <button type="button" role="radio" aria-checked="false" data-value="high">High</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>Veil over the wallpaper <output id="glass-out" for="glass"></output></span>
+              <input id="glass" type="range" min="0" max="0.9" step="0.05">
+            </label>
+            <label class="check">
+              <input id="cards" type="checkbox">
+              <span>Readable cards: solid backgrounds behind messages</span>
+            </label>
+          </div>
+        </details>
+
+
+        <details class="panel" open>
+          <summary><span class="step">5</span> Take it to the app</summary>
+          <div class="panel-body">
+            <div class="row wrap">
+              <button type="button" class="btn primary" id="download">Download theme file</button>
+              <button type="button" class="btn" id="copy-code">Copy share code</button>
+              <button type="button" class="btn" id="copy-link">Copy share link</button>
+            </div>
+            <p class="hint" id="export-note"></p>
+            <p class="problems" id="export-problems" role="alert" hidden></p>
+            <ol class="steps" id="export-steps"></ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="stage">
+        <div class="stage-inner">
+          <div class="stage-head">
+            <div class="seg" role="radiogroup" aria-label="Preview mode" id="preview-mode">
+              <button type="button" role="radio" aria-checked="true" data-mode="dark">Dark</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="light">Light</button>
+            </div>
+            <span class="status" id="status" aria-live="polite"></span>
+          </div>
+          <div class="maker-preview" id="maker-preview"></div>
+          <p class="hint center">A sketch of the app with your theme. The real app frosts its panels a little more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="band install" aria-labelledby="install-title">
+    <div class="band-head">
+      <h2 id="install-title">Install</h2>
+      <p class="band-sub">One plugin holds every theme and the picker. It works in the Code tab of the Claude desktop app.</p>
+    </div>
+    <div class="install-grid">
+      <article class="card-flat">
+        <h3>In the desktop app</h3>
+        <ol>
+          <li>Click <strong>+</strong> next to the prompt box, then <strong>Plugins</strong>.</li>
+          <li>Choose <strong>Add marketplace</strong> and enter <code>daniyalimam5/ClaudeCodeThemes</code>.</li>
+          <li>Choose <strong>Add plugin</strong> next to claudecodethemes.</li>
+          <li>Type <code>/themes</code> to open the picker.</li>
+        </ol>
+      </article>
+      <article class="card-flat">
+        <h3>In a terminal session</h3>
+        <div class="copyline">
+          <code id="install-cmd">/plugin install claudecodethemes --marketplace daniyalimam5/ClaudeCodeThemes</code>
+          <button type="button" class="btn small" data-copy="install-cmd">Copy</button>
+        </div>
+        <p class="hint">Answer <code>y</code> to add the marketplace, then pick a scope. Themes show in the desktop app; the terminal draws none.</p>
+      </article>
+      <article class="card-flat">
+        <h3>Commands</h3>
+        <dl class="cmds">
+          <dt><code>/themes</code></dt><dd>Open the picker.</dd>
+          <dt><code>/themes aurora</code></dt><dd>Apply a theme by name.</dd>
+          <dt><code>/themes random</code></dt><dd>Surprise me.</dd>
+          <dt><code>/themes import &lt;path or code&gt;</code></dt><dd>Add a theme from the Studio.</dd>
+          <dt><code>/themes off</code> · <code>/themes on</code></dt><dd>The app's own look, or yours.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="maker-credit">Made by <a href="https://www.linkedin.com/in/daniyalimam" target="_blank" rel="noopener">Daniyal Imam</a> · <a href="https://www.linkedin.com/in/daniyalimam" target="_blank" rel="noopener">Connect on LinkedIn</a></p>
+  <p>ClaudeCodeThemes is unofficial. It is not affiliated with or endorsed by Anthropic.</p>
+  <p>No analytics, no cookies, no outside requests. <a href="https://github.com/daniyalimam5/ClaudeCodeThemes">Source on GitHub</a> · MIT license.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

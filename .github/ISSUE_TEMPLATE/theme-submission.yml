@@ -1,0 +1,42 @@
+name: Submit a theme
+description: Share a theme you made in the Studio so it can join the gallery.
+title: "Theme: "
+labels: ["theme submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for making a theme. Built-in themes use original art only: no company logos, characters, brands or copied artwork.
+        Themes made from your own photo stay as files you share yourself; the gallery takes drawn scenes and color themes.
+  - type: input
+    id: name
+    attributes:
+      label: Theme name
+      placeholder: Monsoon Window
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the scene shows, and how it moves. A sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Share code or theme file
+      description: Paste the share code (starts with cct1.), or attach the .json file from the Studio.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I looked at it in both light and dark mode.
+          required: true
+        - label: The readability panel in the Studio shows no "the app would ignore this theme" line.
+          required: true
+        - label: The art is my own, with no logos, characters or copied artwork, and I'm happy to share it under the MIT license.
+          required: true
