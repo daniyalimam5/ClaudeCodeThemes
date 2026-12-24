@@ -100,8 +100,9 @@ async function importTheme($: EngineInterface, arg: string): Promise<string> {
     text = what.text
   } else {
     let path = what.path
-    if (path.startsWith('~/')) {
-      const home = await $.env.get('HOME').catch(() => undefined)
+    if (/^~[\\/]/.test(path)) {
+      // Windows sets USERPROFILE and often no HOME.
+      const home = (await $.env.get('HOME').catch(() => undefined)) || (await $.env.get('USERPROFILE').catch(() => undefined))
       if (home) path = `${home}${path.slice(1)}`
     }
     if (!/\.json$/i.test(path)) return `"${path.slice(0, 80)}" isn't a .json file. Export a theme file from the Studio, or paste its share code.`

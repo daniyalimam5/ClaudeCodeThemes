@@ -36,7 +36,9 @@ function engine(on: any) {
   }) as any)
   on('fs.read', ((_: any, e: any) => {
     // The engine makes a relative path absolute first, so files are found by name.
-    const name = `/work/${String(e.path).split('/').pop()}`
+    // On this machine a Windows path counts as relative, so match a whole path by its end.
+    const whole = Object.keys(files).find(f => !f.startsWith('/work/') && String(e.path).endsWith(f))
+    const name = whole ?? `/work/${String(e.path).split('/').pop()}`
     if (!(name in files)) throw new Error(`ENOENT: ${e.path}`)
     return { value: files[name] }
   }) as any)
@@ -150,6 +152,21 @@ test('a theme file imports by path', async ($, on) => {
   const out = await themes($, 'import sunset.json')
   expect(out.text).toContain('Imported Sunset Two')
   expect(store.settings.themeId).toBe('sunset-two')
+})
+
+test('~ finds the home folder on Mac and on Windows', async ($, on) => {
+  const { files } = engine(on)
+  let env: Record<string, string | undefined> = { HOME: '/Users/me' }
+  on('env.get', ((_: any, e: any) => ({ value: env[e.name ?? e.key ?? e.args?.[0]] })) as any)
+  const file = (id: string) => JSON.stringify({ ...byId('aurora'), id, name: id })
+  files['/Users/me/Downloads/mac.json'] = file('mac')
+  files['C:\\Users\\me/Downloads/win.json'] = file('win')
+  files['C:\\Users\\me\\Downloads\\back.json'] = file('back')
+  await start($)
+  expect((await themes($, 'import ~/Downloads/mac.json')).text).toContain('Imported mac')
+  env = { USERPROFILE: 'C:\\Users\\me' }
+  expect((await themes($, 'import ~/Downloads/win.json')).text).toContain('Imported win')
+  expect((await themes($, 'import "~\\Downloads\\back.json"')).text).toContain('Imported back')
 })
 
 test('bad imports are refused in plain words and change nothing', async ($, on) => {

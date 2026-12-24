@@ -9,7 +9,7 @@
       "name": "claudecodethemes",
       "source": "./plugin",
       "description": "Animated scenes with matching colors, an in-app theme picker, and themes made in the Studio.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
